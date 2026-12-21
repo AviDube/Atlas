@@ -1,0 +1,9 @@
+C:/Users/vivek/code/Atlas/build/CMakeFiles/Atlas.dir
+C:/Users/vivek/code/Atlas/build/CMakeFiles/Experimental.dir
+C:/Users/vivek/code/Atlas/build/CMakeFiles/Nightly.dir
+C:/Users/vivek/code/Atlas/build/CMakeFiles/Continuous.dir
+C:/Users/vivek/code/Atlas/build/CMakeFiles/NightlyMemoryCheck.dir
+C:/Users/vivek/code/Atlas/build/CMakeFiles/PACKAGE.dir
+C:/Users/vivek/code/Atlas/build/CMakeFiles/RUN_TESTS.dir
+C:/Users/vivek/code/Atlas/build/CMakeFiles/ALL_BUILD.dir
+C:/Users/vivek/code/Atlas/build/CMakeFiles/ZERO_CHECK.dir
