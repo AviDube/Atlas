@@ -1,20 +1,44 @@
-cmake_minimum_required(VERSION 3.12.0)
-project(Atlas VERSION 0.1.0 LANGUAGES C CXX)
+cmake_minimum_required(VERSION 3.20)
+project(Atlas VERSION 0.1.0 LANGUAGES CXX)
 
-##Enforce C++20 standard
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_library(Atlas Atlas.cpp)
+add_library(Atlas
+    src/math/Vector2D.cpp
+)
+
+target_include_directories(Atlas
+    PUBLIC  "${CMAKE_CURRENT_SOURCE_DIR}/include"
+    PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src"
+)
 
 target_compile_features(Atlas PUBLIC cxx_std_20)
 
-include(CTest)
-enable_testing()
+target_compile_options(Atlas PRIVATE
+    $<$<CXX_COMPILER_ID:MSVC>:/W4 /permissive->
+    $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic>
+)
 
-set(CPACK_PROJECT_NAME ${PROJECT_NAME})
-set(CPACK_PROJECT_VERSION ${PROJECT_VERSION})
-include(CPack)
+# --- Main Application ---
+add_executable(AtlasApp
+    apps/main.cpp
+)
+
+target_link_libraries(AtlasApp PRIVATE Atlas)
+
+# --- Unit Tests ---
+include(CTest)
+
+if(BUILD_TESTING)
+    add_executable(test_vector2d
+        tests/test_vector2d.cpp
+    )
+
+    target_link_libraries(test_vector2d PRIVATE Atlas)
+
+    add_test(NAME Vector2DTests COMMAND test_vector2d)
+endif()
