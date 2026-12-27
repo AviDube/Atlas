@@ -59,10 +59,34 @@ void test_ostream() {
     assert(oss.str() == "(3.5, -2)");
 }
 
+void test_dotproduct() {
+    Vector2D v1(3.0, 4.0);
+    Vector2D v2(2.0, 1.0);
+    Vector2D v3(1.0, 0.0);
+    Vector2D v4(0.0, 1.0);
+
+    assert(approx_equal(v1.dot_product(v2), 10));
+    assert(approx_equal(v3.dot_product(v4), 0));
+    assert(v1.perpendicular(v2) == false);
+    assert(v3.perpendicular(v4) == true);
+}
+
+void test_normalize() {
+    Vector2D v1(3.0, 4.0);
+    Vector2D v2(-5.0, 0.0);
+    Vector2D v3(0.0, 0.0);
+
+    assert(v1.normalize() == Vector2D(0.6, 0.8));
+    assert(v2.normalize() == Vector2D(-1.0, 0.0));
+    assert(v3.normalize() == Vector2D(0.0, 0.0));
+}
+
 int main() {
     test_constructors_and_comparison();
     test_arithmetic();
     test_vector_math_and_exceptions();
+    test_dotproduct();
+    test_normalize();
     test_ostream();
 
     std::cout << "All Vector2D tests passed!\n";

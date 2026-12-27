@@ -23,6 +23,12 @@ public:
 
     double squared_magnitude() const;
 
+    double dot_product(const Vector2D&) const;
+
+    Vector2D normalize() const;
+
+    bool perpendicular(const Vector2D&) const;
+
     double get_x() const { return x; }
     double get_y() const { return y; }
 
