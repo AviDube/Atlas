@@ -127,6 +127,7 @@ int main() {
     test_vector_math_and_exceptions();
     test_dotproduct();
     test_normalize();
+    test_perpendicular();
     test_ostream();
 
     std::cout << "All Vector2D tests passed!\n";
