@@ -77,7 +77,7 @@ void test_normalize() {
     Vector2D v3(0.0, 0.0);
 
     assert(v1.normalize() == Vector2D(0.6, 0.8));
-    assert(v2.normalize() == Vector2D(-1.0, 0.0));
+    assert(v2.normalized() == Vector2D(-1.0, 0.0));
     assert(v3.normalize() == Vector2D(0.0, 0.0));
 }
 

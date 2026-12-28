@@ -25,9 +25,11 @@ public:
 
     double dot_product(const Vector2D&) const;
 
-    Vector2D normalize() const;
+    Vector2D& normalize();
 
-    bool perpendicular(const Vector2D&) const;
+    Vector2D normalized() const;
+
+    bool perpendicular(const Vector2D&, double tolerance = 1e-9) const;
 
     double get_x() const { return x; }
     double get_y() const { return y; }
