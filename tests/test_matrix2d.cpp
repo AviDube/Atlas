@@ -92,6 +92,11 @@ void test_matrix_vector_multiplication() {
     Matrix2D rot90(std::numbers::pi / 2.0);
     assert(approx_equal(rot90 * Vector2D(1.0, 0.0), Vector2D(0.0, 1.0)));
 
+    //-90-degree rotation of (1, 0) -> (0, -1)
+    Matrix2D rot_neg90(-std::numbers::pi / 2.0);
+    assert(approx_equal(rot_neg90 * Vector2D(1.0, 0.0),
+                        Vector2D(0.0, -1.0)));
+
     Matrix2D R(std::numbers::pi / 3);
     Vector2D rotated = R * v;
     assert(approx_equal(rotated.magnitude(), v.magnitude()));
