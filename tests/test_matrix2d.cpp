@@ -3,6 +3,7 @@
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
+#include <numbers>
 
 void test_constructors() {
     Matrix2D m_default;
@@ -90,6 +91,13 @@ void test_matrix_vector_multiplication() {
     // 90-degree rotation of (1, 0) -> (0, 1)
     Matrix2D rot90(std::numbers::pi / 2.0);
     assert(approx_equal(rot90 * Vector2D(1.0, 0.0), Vector2D(0.0, 1.0)));
+
+    Matrix2D R(std::numbers::pi / 3);
+    Vector2D rotated = R * v;
+    assert(approx_equal(rotated.magnitude(), v.magnitude()));
+
+    Vector2D expected(-2.6961524227066, 7.330127018);
+    assert(approx_equal(R * v, expected));
 }
 
 void test_matrix_matrix_multiplication() {
@@ -115,6 +123,10 @@ void test_matrix_matrix_multiplication() {
     Matrix2D& ref = (a_copy *= b);
     assert(approx_equal(a_copy, ab));
     assert(&ref == &a_copy);
+    Matrix2D A(1, 2, 3, 4);
+    Matrix2D expected(7, 10, 15, 22);
+    A *= A;
+    assert(approx_equal(A, expected));
 
     // Rotation composition: R(theta) * R(-theta) == I
     Matrix2D r1(0.6);
