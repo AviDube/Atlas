@@ -59,6 +59,8 @@ Vector2D& Vector2D::normalize() {
 }
 
 bool Vector2D::perpendicular(const Vector2D& other, double tolerance) const {
+    if(tolerance < 0.0) throw std::invalid_argument("Cannot use negative tolerance");
+
     double mag_sq_prod = squared_magnitude() * other.squared_magnitude();
     if (mag_sq_prod == 0.0) {
         return false;
