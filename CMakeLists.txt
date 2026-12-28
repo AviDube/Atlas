@@ -9,6 +9,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_library(Atlas
     src/math/Vector2D.cpp
+    src/math/Matrix2D.cpp
 )
 
 target_include_directories(Atlas
@@ -18,9 +19,9 @@ target_include_directories(Atlas
 
 target_compile_features(Atlas PUBLIC cxx_std_20)
 
-target_compile_options(Atlas PRIVATE
-    $<$<CXX_COMPILER_ID:MSVC>:/W4 /permissive->
-    $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic>
+target_compile_options(Atlas PUBLIC
+    "$<$<CXX_COMPILER_ID:MSVC>:/W4;/permissive->"
+    "$<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall;-Wextra;-Wpedantic>"
 )
 
 # --- Main Application ---
@@ -38,7 +39,13 @@ if(BUILD_TESTING)
         tests/test_vector2d.cpp
     )
 
+    add_executable(test_matrix2d
+        tests/test_matrix2d.cpp
+    )
+
     target_link_libraries(test_vector2d PRIVATE Atlas)
+    target_link_libraries(test_matrix2d PRIVATE Atlas)
 
     add_test(NAME Vector2DTests COMMAND test_vector2d)
+    add_test(NAME Matrix2DTests COMMAND test_matrix2d)
 endif()

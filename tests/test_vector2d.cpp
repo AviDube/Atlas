@@ -1,17 +1,8 @@
-#include "math/Vector2D.hpp"
+#include "test_utils.hpp"
 #include <cassert>
-#include <cmath>
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
-
-bool approx_equal(double a, double b, double eps = 1e-9) {
-    return std::fabs(a - b) < eps;
-}
-
-bool approx_equal(const Vector2D& v1, const Vector2D& v2, double eps = 1e-9) {
-    return (approx_equal(v1.get_x(), v2.get_x(), eps) && approx_equal(v1.get_y(), v2.get_y(), eps));
-}
 
 void test_constructors_and_comparison() {
     Vector2D v_default;
