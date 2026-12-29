@@ -10,6 +10,11 @@
 void test_pose2d_construction_and_wrapping() {
     constexpr double pi = std::numbers::pi;
 
+    const Pose2D identity(Vector2D(0.0, 0.0), 0.0);
+    const Pose2D default_pose;
+    assert(approx_equal(identity.get_position(), default_pose.get_position()));
+    assert(approx_equal(identity.get_heading(), default_pose.get_heading()));
+
     Pose2D p1(Vector2D(3.0, -4.0), pi / 4.0);
     assert(approx_equal(p1.get_position(), Vector2D(3.0, -4.0)));
     assert(approx_equal(p1.get_heading(), pi / 4.0));
