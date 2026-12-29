@@ -10,6 +10,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_library(Atlas
     src/math/Vector2D.cpp
     src/math/Matrix2D.cpp
+    src/math/Pose2D.cpp
 )
 
 target_include_directories(Atlas
@@ -43,9 +44,15 @@ if(BUILD_TESTING)
         tests/test_matrix2d.cpp
     )
 
+    add_executable(test_pose2d
+        tests/test_pose2d.cpp
+    )
+
     target_link_libraries(test_vector2d PRIVATE Atlas)
     target_link_libraries(test_matrix2d PRIVATE Atlas)
+    target_link_libraries(test_pose2d PRIVATE Atlas)
 
     add_test(NAME Vector2DTests COMMAND test_vector2d)
     add_test(NAME Matrix2DTests COMMAND test_matrix2d)
+    add_test(NAME Pose2DTests COMMAND test_pose2d)
 endif()
