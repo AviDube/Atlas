@@ -20,9 +20,19 @@ Vector2D Pose2D::local_to_world(const Vector2D& local_point) const {
     return position + (R * local_point);
 }
 
+Pose2D Pose2D::local_to_world(const Pose2D& local_pose) const {
+    const Vector2D world_position = local_to_world(local_pose.get_position());
+    return Pose2D(world_position, get_heading() + local_pose.get_heading());
+}
+
 Vector2D Pose2D::world_to_local(const Vector2D& world_point) const {
     const Matrix2D R(heading);
     return R.transpose() * (world_point - position);
+}
+
+Pose2D Pose2D::world_to_local(const Pose2D& world_pose) const {
+    const Vector2D local_position = world_to_local(world_pose.get_position());
+    return Pose2D(local_position, world_pose.get_heading() - get_heading());
 }
 
 const Vector2D& Pose2D::get_position() const {

@@ -9,8 +9,10 @@ public:
     Pose2D(Vector2D position, double heading);
 
     [[nodiscard]] Vector2D local_to_world(const Vector2D& local_point) const;
+    [[nodiscard]] Pose2D local_to_world(const Pose2D& local_pose) const;
 
     [[nodiscard]] Vector2D world_to_local(const Vector2D& world_point) const;
+    [[nodiscard]] Pose2D world_to_local(const Pose2D& world_pose) const;
 
     [[nodiscard]] const Vector2D& get_position() const;
     [[nodiscard]] double get_heading() const;
